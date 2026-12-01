@@ -636,10 +636,10 @@ const styles = StyleSheet.create({
   },
   dogImage: {
     position: 'absolute',
-    right: -6,
-    bottom: -4,
-    width: 140,
-    height: 150,
+    right: 4,
+    bottom: 8,
+    width: 120,
+    height: 132,
     resizeMode: 'contain',
   },
   progressCard: {
@@ -694,24 +694,27 @@ const styles = StyleSheet.create({
   },
 
   footerTextContainer: {
-    marginTop: 30,
+    marginTop: 24,
     marginBottom: 40,
-    alignItems: 'flex-start',
-    paddingHorizontal: 20,
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingBottom: 12,
   },
 
   footerSmallText: {
-    fontSize: 14,
+    fontSize: 13,
     color: '#9CA3AF',
     marginBottom: 12,
+    textAlign: 'center',
   },
 
   footerMainText: {
     fontSize: 24,
     fontWeight: '700',
     color: '#6B7280',
-    textAlign: 'left',
+    textAlign: 'center',
     lineHeight: 34,
+    paddingBottom: 8,
   },
   emptyContainer: {
     flex: 1,

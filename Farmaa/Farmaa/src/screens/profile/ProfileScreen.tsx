@@ -575,7 +575,7 @@ const ProfileScreen = () => {
               <Image source={logo} style={styles.logoEmoji} />
             </View>
 
-            <View>
+            <View style={styles.footerBrandText}>
               <Text style={styles.appName}>FURRMAA</Text>
               <Text style={styles.appTagline}>
                 WHERE EVERY TAIL FEELS AT HOME
@@ -585,21 +585,25 @@ const ProfileScreen = () => {
 
           <Text style={styles.appVersion}>App Version 1.0.0</Text>
         </View>
-        <Text style={styles.footerText}>
-          Made With Gentle Care in Jaipur, India
-        </Text>
-        <Text style={styles.footerContact}>{COMPANY_PHONE_DISPLAY}</Text>
-        <Text style={styles.footerContact}>{COMPANY_ADDRESS}</Text>
-        <Text style={styles.footerSlogan}>
-          Because Your Pet{'\n'}Deserves the Very Best 🐾
-        </Text>
-        <View style={styles.footerBottomRow}>
-          
-          <Text style={styles.craftedText}>
-            <Image source={kontentKraftIcon} style={{width:16, height:16, marginRight:10}} />
-            Crafted by <Text style={styles.craftedBold}>Kontent Kraft Digital</Text>
-          </Text>
 
+        <View style={styles.footerCenterBlock}>
+          <Text style={styles.footerText}>
+            Made With Gentle Care in Jaipur, India
+          </Text>
+          <Text style={styles.footerContact}>{COMPANY_PHONE_DISPLAY}</Text>
+          <Text style={styles.footerContact}>{COMPANY_ADDRESS}</Text>
+          <Text style={styles.footerSlogan}>
+            Because Your Pet{'\n'}Deserves the Very Best 🐾
+          </Text>
+        </View>
+
+        <View style={styles.footerBottomRow}>
+          <View style={styles.craftedRow}>
+            <Image source={kontentKraftIcon} style={styles.craftedIcon} />
+            <Text style={styles.craftedText}>
+              Crafted by <Text style={styles.craftedBold}>Kontent Kraft Digital</Text>
+            </Text>
+          </View>
           <Text style={styles.visitText}>Visit →</Text>
         </View>
       </View>
@@ -871,97 +875,133 @@ accountItemCard: {
     flex: 1,
   },
   footer: {
-  padding: 18,
-  backgroundColor: '#F9FAFB',
-},
+    paddingTop: 20,
+    paddingHorizontal: 18,
+    paddingBottom: 36,
+    backgroundColor: '#F9FAFB',
+  },
 
-footerTopRow: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  marginBottom: 24,
-},
+  footerTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 20,
+  },
 
-footerBrand: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  gap: 12,
-},
+  footerBrand: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    flex: 1,
+    paddingRight: 8,
+  },
 
-appLogo: {
-  width: 44,
-  height: 44,
-  borderRadius: 22,
-  justifyContent: 'center',
-  alignItems: 'center',
-},
+  footerBrandText: {
+    flexShrink: 1,
+  },
 
-logoEmoji: {
-  width: '100%',
-  height: '100%',
-},
+  appLogo: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 
-appName: {
-  fontSize: 16,
-  fontWeight: '700',
-  color: '#6B7280',
-},
+  logoEmoji: {
+    width: '100%',
+    height: '100%',
+  },
 
-appTagline: {
-  fontSize: 10,
-  letterSpacing: 0.6,
-  color: '#9CA3AF',
-  fontWeight: '700',
-},
+  appName: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#6B7280',
+  },
 
-appVersion: {
-  fontSize: 12,
-  color: '#9CA3AF',
-},
+  appTagline: {
+    fontSize: 10,
+    letterSpacing: 0.6,
+    color: '#9CA3AF',
+    fontWeight: '700',
+  },
 
-footerText: {
-  fontSize: 12,
-  color: '#9CA3AF',
-  marginBottom: 8,
-},
+  appVersion: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    alignSelf: 'center',
+    lineHeight: 16,
+  },
 
-footerContact: {
-  fontSize: 12,
-  color: '#9CA3AF',
-  textAlign: 'center',
-  lineHeight: 18,
-  marginBottom: 4,
-  paddingHorizontal: 16,
-},
+  footerCenterBlock: {
+    alignItems: 'center',
+    width: '100%',
+    paddingHorizontal: 8,
+    marginBottom: 20,
+  },
 
-footerSlogan: {
-  fontSize: 28,
-  fontWeight: '600',
-  color: '#9CA3AF',
-  lineHeight: 36,
-  marginBottom: 32,
-},
+  footerText: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
 
-footerBottomRow: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-},
+  footerContact: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    textAlign: 'center',
+    lineHeight: 18,
+    marginBottom: 4,
+    paddingHorizontal: 8,
+  },
 
-craftedText: {
-  fontSize: 12,
-  color: '#9CA3AF',
-},
+  footerSlogan: {
+    fontSize: 24,
+    fontWeight: '600',
+    color: '#9CA3AF',
+    lineHeight: 32,
+    textAlign: 'center',
+    marginTop: 16,
+    paddingBottom: 4,
+  },
 
-craftedBold: {
-  fontWeight: '600',
-  color: '#6B7280',
-},
+  footerBottomRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 8,
+    paddingBottom: 8,
+  },
 
-visitText: {
-  fontSize: 12,
-  color: '#6B7280',
-},
+  craftedRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    paddingRight: 8,
+  },
+
+  craftedIcon: {
+    width: 16,
+    height: 16,
+    marginRight: 8,
+  },
+
+  craftedText: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    flexShrink: 1,
+  },
+
+  craftedBold: {
+    fontWeight: '600',
+    color: '#6B7280',
+  },
+
+  visitText: {
+    fontSize: 12,
+    color: '#6B7280',
+  },
   logoutButton: {
     flexDirection: 'row',
     alignItems: 'center',

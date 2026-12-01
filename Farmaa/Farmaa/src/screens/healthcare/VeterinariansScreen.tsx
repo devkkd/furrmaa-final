@@ -180,11 +180,28 @@ const VeterinariansScreen = () => {
     try {
       setLoading(true);
       const all: VetServiceItem[] = [];
-      const seen = new Set<string>();
+      const seenIds = new Set<string>();
+      const seenPlaces = new Set<string>();
+
+      const normalizePlaceKey = (name: string, address: string, phone?: string) => {
+        const n = String(name || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, '');
+        const a = String(address || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, '')
+          .slice(0, 48);
+        const p = String(phone || '').replace(/\D/g, '').slice(-10);
+        return `${n}|${a}|${p}`;
+      };
 
       const pushUnique = (item: VetServiceItem) => {
-        if (seen.has(item.id)) return;
-        seen.add(item.id);
+        if (seenIds.has(item.id)) return;
+        const placeKey = normalizePlaceKey(item.name, item.address, item.phone);
+        // Same shop/clinic can appear under multiple categories — keep one card
+        if (placeKey !== '||' && seenPlaces.has(placeKey)) return;
+        seenIds.add(item.id);
+        if (placeKey !== '||') seenPlaces.add(placeKey);
         all.push(item);
       };
 
@@ -404,13 +421,13 @@ const VeterinariansScreen = () => {
       </View>
       <View style={styles.serviceInfo}>
         <View style={styles.serviceNameRow}>
-          <Text style={styles.serviceName} numberOfLines={1}>{item.name}</Text>
+          <Text style={styles.serviceName} numberOfLines={2}>{item.name}</Text>
           <View style={styles.typeBadge}>
-            <Text style={styles.typeBadgeText}>{item.serviceType}</Text>
+            <Text style={styles.typeBadgeText} numberOfLines={1}>{item.serviceType}</Text>
           </View>
         </View>
         {item.clinicName && item.clinicName !== item.name && (
-          <Text style={styles.clinicName}>{item.clinicName}</Text>
+          <Text style={styles.clinicName} numberOfLines={1}>{item.clinicName}</Text>
         )}
         <View style={styles.ratingContainer}>
           <Text style={styles.serviceDistance}>{item.distance}</Text>
@@ -424,17 +441,17 @@ const VeterinariansScreen = () => {
           )}
         </View>
         {item.specialization && (
-          <Text style={styles.specialization}>{item.specialization}</Text>
+          <Text style={styles.specialization} numberOfLines={1}>{item.specialization}</Text>
         )}
         {item.qualification && (
-          <Text style={styles.qualification}>{item.qualification}</Text>
+          <Text style={styles.qualification} numberOfLines={1}>{item.qualification}</Text>
         )}
-        {item.experience && (
+        {item.experience ? (
           <Text style={styles.experience}>{item.experience} years experience</Text>
-        )}
-        <Text style={styles.serviceAddress}>{item.address}</Text>
+        ) : null}
+        <Text style={styles.serviceAddress} numberOfLines={3}>{item.address}</Text>
         <View style={styles.serviceActions}>
-          {item.phone && (
+          {item.phone ? (
             <TouchableOpacity
               style={styles.actionButton}
               onPress={() => handleCall(item.phone)}
@@ -442,7 +459,7 @@ const VeterinariansScreen = () => {
               <Text style={styles.actionButtonIcon}>📞</Text>
               <Text style={styles.actionButtonText}>Call</Text>
             </TouchableOpacity>
-          )}
+          ) : null}
           <TouchableOpacity
             style={styles.directionsButton}
             onPress={() => handleDirection(item.address)}
@@ -523,32 +540,34 @@ const VeterinariansScreen = () => {
 
 
       {/* Category Filters */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.categoriesContainer}
-      >
-        {categoryList.map((category, idx) => (
-          <TouchableOpacity
-            key={`${category}-${idx}`}
-            style={[
-              styles.categoryButton,
-              selectedCategory === category && styles.categoryButtonSelected,
-            ]}
-            onPress={() => setSelectedCategory(category)}
-          >
-            <Text
+      <View style={styles.categoriesWrapper}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.categoriesContainer}
+        >
+          {categoryList.map((category, idx) => (
+            <TouchableOpacity
+              key={`${category}-${idx}`}
               style={[
-                styles.categoryButtonText,
-                selectedCategory === category &&
-                  styles.categoryButtonTextSelected,
+                styles.categoryButton,
+                selectedCategory === category && styles.categoryButtonSelected,
               ]}
+              onPress={() => setSelectedCategory(category)}
             >
-              {category}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+              <Text
+                style={[
+                  styles.categoryButtonText,
+                  selectedCategory === category &&
+                    styles.categoryButtonTextSelected,
+                ]}
+              >
+                {category}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </View>
 
       {/* Services List or Empty State */}
       {loading && services.length === 0 ? (
@@ -579,6 +598,7 @@ const VeterinariansScreen = () => {
           keyExtractor={(item) => item.id}
           renderItem={renderServiceItem}
           showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.servicesList}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
@@ -794,20 +814,23 @@ const styles = StyleSheet.create({
     tintColor: '#374151',
   },
 
+  categoriesWrapper: {
+    height: 52,
+    marginBottom: 8,
+    justifyContent: 'center',
+  },
   categoriesContainer: {
     paddingHorizontal: 16,
-    paddingVertical: 8,
     alignItems: 'center',
-    height: 60,
-    marginBottom: 20,
+    paddingRight: 24,
   },
 
   categoryButton: {
     flexDirection: 'row',
     paddingHorizontal: 16,
-    height: 44,      
-    borderRadius: 999,        
-    backgroundColor: '#D9DCE2', 
+    height: 40,
+    borderRadius: 999,
+    backgroundColor: '#D9DCE2',
     alignItems: 'center',
     marginRight: 10,
   },
@@ -825,59 +848,63 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   servicesList: {
-    padding: 20,
+    paddingHorizontal: 16,
+    paddingTop: 4,
     paddingBottom: 100,
-    justifyContent: 'flex-start',
-    flexGrow: 1, 
   },
   serviceCard: {
     flexDirection: 'row',
+    alignItems: 'flex-start',
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    marginBottom: 15,
-    justifyContent: 'flex-start',
-    flexGrow: 1, 
+    borderRadius: 14,
+    marginBottom: 14,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
   },
   serviceImage: {
-    width: 120,
-    height: 160,
-    borderRadius: 8,
+    width: 96,
+    height: 96,
+    borderRadius: 10,
     backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 15,
+    marginRight: 12,
     overflow: 'hidden',
   },
   serviceImagePhoto: {
-    width: 120,
-    height: 160,
-    borderRadius: 8,
+    width: 96,
+    height: 96,
+    borderRadius: 10,
   },
   serviceImageEmoji: {
-    fontSize: 60,
+    fontSize: 40,
     textAlign: 'center',
   },
   serviceInfo: {
     flex: 1,
+    minWidth: 0,
   },
   serviceNameRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'space-between',
     marginBottom: 4,
     gap: 8,
   },
   serviceName: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     color: '#1F2937',
     flex: 1,
+    lineHeight: 20,
   },
   typeBadge: {
     backgroundColor: '#DBEAFE',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
+    maxWidth: 96,
   },
   typeBadgeText: {
     fontSize: 10,
@@ -885,10 +912,10 @@ const styles = StyleSheet.create({
     color: '#1E3A8A',
   },
   clinicName: {
-    fontSize: 14,
+    fontSize: 13,
     color: '#6B7280',
     fontStyle: 'italic',
-    marginBottom: 6,
+    marginBottom: 4,
   },
   ratingContainer: {
     flexDirection: 'row',
@@ -897,7 +924,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   serviceDistance: {
-    fontSize: 14,
+    fontSize: 13,
     color: '#8E939A',
     fontWeight: '600',
   },
@@ -938,13 +965,15 @@ const styles = StyleSheet.create({
   serviceAddress: {
     fontSize: 12,
     color: '#6B7280',
-    lineHeight: 18,
-    marginBottom: 12,
+    lineHeight: 17,
+    marginBottom: 10,
   },
   serviceActions: {
     flexDirection: 'row',
-    gap: 10,
-    marginTop: 4,
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 2,
   },
   actionButton: {
     flexDirection: 'row',
@@ -952,31 +981,35 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#1E3A8A',
     paddingVertical: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
     borderRadius: 30,
     gap: 6,
-    minWidth: 90,
+    minWidth: 84,
   },
   directionsButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: 8,
-    paddingHorizontal: 6,
+    paddingHorizontal: 12,
     borderRadius: 30,
     gap: 6,
-    color: '#1F2937',
+    borderWidth: 1,
+    borderColor: '#D1D5DB',
+    backgroundColor: '#FFFFFF',
   },
   directionsText: {
-    color: '#000000',
-    fontSize: 16,
+    color: '#111827',
+    fontSize: 14,
+    fontWeight: '600',
   },
-    
+
   actionButtonIcon: {
-    width: 18,
-    height: 18
+    width: 16,
+    height: 16,
   },
   actionButtonText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
     color: '#FFFFFF',
   },

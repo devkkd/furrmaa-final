@@ -726,23 +726,25 @@ const HomeScreen = () => {
         </View>
 
         {/* Find a New Friend Banner / We Care Banner */}
-        {selectedPet === 'cat' ? (
-          <View style={styles.findFriendBanner}>
-            <Image
-              source={catCareBanner}
-              style={styles.careBannerImage}
-              resizeMode="cover"
-            />
+        <View style={styles.careBanner}>
+          <Image
+            source={selectedPet === 'cat' ? catCareBanner : dogCareBanner}
+            style={styles.careBannerImage}
+            resizeMode="cover"
+          />
+          <View style={styles.careBannerOverlay}>
+            <Text style={styles.careBannerTitle}>We Care About Your Pet</Text>
+            <Text style={styles.careBannerSub}>
+              Trusted food, health & everyday essentials — curated for happier tails.
+            </Text>
+            <TouchableOpacity
+              style={styles.careBannerCta}
+              onPress={() => navigateTo('Products', { petType: selectedPet })}
+            >
+              <Text style={styles.careBannerCtaText}>Shop Care →</Text>
+            </TouchableOpacity>
           </View>
-        ) : (
-          <View style={styles.careBanner}>
-            <Image
-              source={dogCareBanner}
-              style={styles.careBannerImage}
-              resizeMode="cover"
-            />
-          </View>
-        )}
+        </View>
 
         {/* Top Selling Products */}
         <View style={styles.section}>
@@ -927,10 +929,25 @@ const HomeScreen = () => {
 
         {/* Help Banner */}
         <TouchableOpacity
-          style={styles.adoptionBanner}
-          // onPress={() => navigation.navigate('Help' as never)}
+          style={styles.helpBanner}
+          onPress={() => navigateTo('Hope', {})}
+          activeOpacity={0.95}
         >
-          <Image source={helpBanner} style={styles.trainingBannerImage} resizeMode="cover"/>
+          <Image source={helpBanner} style={styles.helpBannerImage} resizeMode="cover" />
+          <View style={styles.helpBannerOverlay}>
+            <Text style={styles.helpBannerTitle}>We're here to help you find your pet</Text>
+            <Text style={styles.helpBannerSub}>
+              Lost, found & adoption support from the Furrmaa Hope community.
+            </Text>
+            <View style={styles.helpBannerActions}>
+              <View style={styles.helpBannerBtnPrimary}>
+                <Text style={styles.helpBannerBtnPrimaryText}>I Lost a Pet</Text>
+              </View>
+              <View style={styles.helpBannerBtnSecondary}>
+                <Text style={styles.helpBannerBtnSecondaryText}>I Found a Pet</Text>
+              </View>
+            </View>
+          </View>
         </TouchableOpacity>
 
         {/* Best Deals */}
@@ -1040,16 +1057,22 @@ const HomeScreen = () => {
                   ) : (
                     <View style={styles.whyChooseIconPlaceholder} />
                   )}
-                  <Text style={styles.whyChooseTitle}>{item.title}</Text>
+                  <Text style={styles.whyChooseTitle} numberOfLines={3}>
+                    {item.title}
+                  </Text>
                   {item.description ? (
-                    <Text style={styles.whyChooseDesc}>{item.description}</Text>
+                    <Text style={styles.whyChooseDesc} numberOfLines={3}>
+                      {item.description}
+                    </Text>
                   ) : null}
                 </View>
               ))}
             </View>
           )}
           {whyChooseTagline ? (
-            <Text style={styles.whyChooseTagline}>{whyChooseTagline}</Text>
+            <View style={styles.whyChooseTaglineBox}>
+              <Text style={styles.whyChooseTagline}>{whyChooseTagline}</Text>
+            </View>
           ) : null}
         </View>
 
@@ -1063,7 +1086,6 @@ const HomeScreen = () => {
             Because Your Pet{'\n'}Deserves the Very Best 🐾
           </Text>
         </View>
-
 
         {/* Bottom Padding */}
         <View style={styles.bottomPadding} />
@@ -1281,12 +1303,13 @@ const styles = StyleSheet.create({
     width: 20,
   },
   categoryName: {
-    fontSize: 10,
+    fontSize: 11,
     color: '#1F2E46',
     textAlign: 'center',
     marginTop: 4,
-    lineHeight: 12,
+    lineHeight: 13,
     width: '100%',
+    fontWeight: '500',
   },
   horizontalDivider: {
     height: 1,
@@ -1310,8 +1333,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingLeft: BANNER_H_PAD,
     paddingRight: 0,
-    marginBottom: 16,
-    marginTop: 4,
+    marginBottom: 20,
+    marginTop: 8,
   },
   mainBannerWrapper: {
     flex: 1,
@@ -1450,7 +1473,7 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 20,
-    marginBottom: 25,
+    marginBottom: 28,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -1588,9 +1611,12 @@ const styles = StyleSheet.create({
   },
   whyChooseTitle: {
     fontSize: 11,
-    fontWeight: '500',
+    fontWeight: '600',
     color: '#374151',
     textAlign: 'center',
+    minHeight: 36,
+    lineHeight: 14,
+    paddingHorizontal: 2,
   },
   whyChooseDesc: {
     fontSize: 10,
@@ -1598,33 +1624,71 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 4,
     paddingHorizontal: 4,
+    lineHeight: 14,
+  },
+  whyChooseTaglineBox: {
+    marginTop: 16,
+    marginHorizontal: 4,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+    backgroundColor: '#F9FAFB',
   },
   whyChooseTagline: {
     fontSize: 13,
     fontWeight: '600',
     color: '#4B5563',
     textAlign: 'center',
-    marginTop: 8,
-    lineHeight: 20,
-    paddingHorizontal: 12,
+    lineHeight: 22,
   },
   careBanner: {
     marginHorizontal: 16,
-    marginBottom: 24,
-    marginTop: 12,
+    marginBottom: 28,
+    marginTop: 8,
     borderRadius: 14,
     overflow: 'hidden',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#B8D4F0',
+    minHeight: 148,
+    position: 'relative',
   },
   careBannerImage: {
+    ...StyleSheet.absoluteFillObject,
     width: '100%',
-    height: undefined,
-    aspectRatio: 16 / 7,
-    borderRadius: 14,
+    height: '100%',
+    opacity: 0.45,
+  },
+  careBannerOverlay: {
+    paddingVertical: 18,
+    paddingHorizontal: 18,
+    maxWidth: '72%',
+  },
+  careBannerTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#1F2E46',
+    marginBottom: 6,
+  },
+  careBannerSub: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: '#374151',
+    marginBottom: 12,
+  },
+  careBannerCta: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#1F2E46',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+  },
+  careBannerCtaText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700',
   },
   findFriendBanner: {
     marginHorizontal: 16,
-    marginBottom: 24,
+    marginBottom: 28,
     borderRadius: 14,
     overflow: 'hidden',
     backgroundColor: '#F3F4F6',
@@ -1636,44 +1700,49 @@ const styles = StyleSheet.create({
   },
 
   productCard: {
-    width: '31%',  
+    width: '31%',
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 5,
-    marginBottom: 15,
+    padding: 6,
+    marginBottom: 16,
     position: 'relative',
     elevation: 0,
     shadowColor: 'transparent',
+    overflow: 'visible',
   },
   productCardHorizontal: {
     width: 160,
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 5,
+    padding: 6,
     marginRight: 10,
     position: 'relative',
     elevation: 0,
     shadowColor: 'transparent',
   },
 
-
   wishlistIcon: {
     width: 24,
     height: 24,
     position: 'absolute',
-    top: 8,
-    right: 8,
+    top: 10,
+    right: 10,
     zIndex: 10,
+    backgroundColor: 'rgba(255,255,255,0.9)',
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 
   productImageContainer: {
     width: '100%',
-    height: 120,
+    height: 132,
     marginBottom: 8,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#F9FAFB',
     borderRadius: 8,
+    overflow: 'hidden',
   },
   productImageContainerHorizontal: {
     width: '100%',
@@ -1683,10 +1752,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F9FAFB',
     borderRadius: 8,
+    overflow: 'hidden',
   },
   productImage: {
     width: '100%',
-    height: 120,
+    height: 132,
     borderRadius: 8,
   },
   productImageHorizontal: {
@@ -1701,13 +1771,14 @@ const styles = StyleSheet.create({
   addButton: {
     position: 'absolute',
     right: 10,
-    top: 95,
+    top: 108,
     borderWidth: 1,
     borderColor: '#6D28D9',
     borderRadius: 9,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
     backgroundColor: '#fff',
+    zIndex: 5,
   },
 
   addButtonText: {
@@ -1717,9 +1788,11 @@ const styles = StyleSheet.create({
   },
 
   productName: {
-    fontSize: 13,
+    fontSize: 12,
     color: '#111827',
-    marginTop: 10,
+    marginTop: 8,
+    minHeight: 34,
+    lineHeight: 16,
   },
 
   productRating: {
@@ -1782,11 +1855,74 @@ const styles = StyleSheet.create({
   },
   adoptionBanner: {
     marginHorizontal: 16,
-    marginTop: 20,
+    marginTop: 8,
     marginBottom: 28,
     borderRadius: 12,
     overflow: 'hidden',
     backgroundColor: '#F3F4F6',
+  },
+  helpBanner: {
+    marginHorizontal: 16,
+    marginTop: 8,
+    marginBottom: 28,
+    borderRadius: 14,
+    overflow: 'hidden',
+    backgroundColor: '#E8DFF5',
+    minHeight: 168,
+    position: 'relative',
+  },
+  helpBannerImage: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
+    opacity: 0.35,
+  },
+  helpBannerOverlay: {
+    paddingVertical: 18,
+    paddingHorizontal: 16,
+    maxWidth: '78%',
+  },
+  helpBannerTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#1F2E46',
+    lineHeight: 22,
+    marginBottom: 6,
+  },
+  helpBannerSub: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: '#4B5563',
+    marginBottom: 12,
+  },
+  helpBannerActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  helpBannerBtnPrimary: {
+    backgroundColor: '#1F2E46',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 999,
+  },
+  helpBannerBtnPrimaryText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  helpBannerBtnSecondary: {
+    borderWidth: 1,
+    borderColor: '#1F2E46',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.7)',
+  },
+  helpBannerBtnSecondaryText: {
+    color: '#1F2E46',
+    fontSize: 11,
+    fontWeight: '700',
   },
   adoptionBannerText: {
     flex: 1,
@@ -1803,27 +1939,30 @@ const styles = StyleSheet.create({
     fontSize: 40,
   },
   bottomPadding: {
-    height: 40,
+    height: 56,
   },
   footerTextContainer: {
-    marginTop: 30,
-    marginBottom: 40,
-    alignItems: 'flex-start',
-    paddingHorizontal: 20,
+    marginTop: 24,
+    marginBottom: 24,
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingBottom: 12,
   },
 
   footerSmallText: {
-    fontSize: 14,
+    fontSize: 13,
     color: '#9CA3AF',
     marginBottom: 12,
+    textAlign: 'center',
   },
 
   footerMainText: {
     fontSize: 24,
     fontWeight: '700',
     color: '#6B7280',
-    textAlign: 'left',
+    textAlign: 'center',
     lineHeight: 34,
+    paddingBottom: 8,
   },
 });
 

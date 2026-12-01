@@ -80,24 +80,24 @@ export default function HomeTrainingSection({ petType, onOpenTraining }: Props) 
         onPress={onOpenTraining}
         style={styles.basicCard}
       >
-        <View style={styles.basicTop}>
-          <View style={styles.basicLeft}>
-            <View style={styles.titleRow}>
-              <Text style={styles.basicTitle}>{c.basicTitle}</Text>
-              <View style={styles.freeBadge}>
-                <Text style={styles.freeBadgeText}>Free</Text>
+        <View style={styles.freeBadge}>
+          <Text style={styles.freeBadgeText}>Free</Text>
+        </View>
+
+        <View style={styles.basicHeader}>
+          <Text style={styles.basicTitle}>{c.basicTitle}</Text>
+          <Text style={styles.basicDesc}>{c.basicDesc}</Text>
+          <View style={styles.tagsRow}>
+            {c.tags.map((tag) => (
+              <View key={tag} style={styles.tag}>
+                <Text style={styles.tagText}>{tag}</Text>
               </View>
-            </View>
-            <Text style={styles.basicDesc}>{c.basicDesc}</Text>
-            <View style={styles.tagsRow}>
-              {c.tags.map((tag) => (
-                <View key={tag} style={styles.tag}>
-                  <Text style={styles.tagText}>{tag}</Text>
-                </View>
-              ))}
-            </View>
-            <Text style={styles.cta}>{c.cta}</Text>
+            ))}
           </View>
+        </View>
+
+        <View style={styles.ctaRow}>
+          <Text style={styles.cta}>{c.cta}</Text>
           <Image source={c.heroImg} style={styles.heroImg} resizeMode="contain" />
         </View>
 
@@ -158,41 +158,42 @@ const styles = StyleSheet.create({
     width: CARD_W,
     borderRadius: 22,
     backgroundColor: '#FFE5B4',
-    padding: 14,
+    paddingTop: 16,
+    paddingHorizontal: 14,
+    paddingBottom: 14,
     marginBottom: 12,
     overflow: 'hidden',
-  },
-  basicTop: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-  },
-  basicLeft: {
-    flex: 1,
-    paddingRight: 8,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    marginBottom: 8,
-  },
-  basicTitle: {
-    flex: 1,
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#111827',
+    position: 'relative',
   },
   freeBadge: {
+    position: 'absolute',
+    top: 14,
+    right: 14,
+    zIndex: 3,
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
     borderRadius: 999,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 2,
+    elevation: 2,
   },
   freeBadgeText: {
     fontSize: 11,
     fontWeight: '700',
     color: '#111827',
+  },
+  basicHeader: {
+    paddingRight: 56,
+    marginBottom: 8,
+  },
+  basicTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#111827',
+    marginBottom: 8,
   },
   basicDesc: {
     fontSize: 13,
@@ -204,7 +205,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
-    marginBottom: 12,
+    marginBottom: 4,
   },
   tag: {
     borderWidth: 1,
@@ -218,29 +219,38 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#111827',
   },
+  ctaRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+    minHeight: 88,
+  },
   cta: {
+    flex: 1,
     fontSize: 16,
     fontWeight: '800',
     color: '#111827',
-    marginBottom: 8,
+    paddingBottom: 10,
+    paddingRight: 8,
   },
   heroImg: {
-    width: 88,
-    height: 100,
+    width: 96,
+    height: 108,
   },
   videoBlock: {
-    marginTop: 4,
+    marginTop: 2,
   },
   videoImg: {
     width: '100%',
-    height: Math.round(CARD_W * 0.42),
+    height: Math.round(CARD_W * 0.4),
     borderRadius: 14,
     backgroundColor: '#F3F4F6',
   },
   videoMeta: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 12,
     gap: 10,
   },
   basicsLabel: {

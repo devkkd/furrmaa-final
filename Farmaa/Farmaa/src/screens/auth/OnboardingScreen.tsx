@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
   },
   imageContainer: {
     width: '100%',
-    height: 320,
+    height: 280,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -289,26 +289,29 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     paddingHorizontal: 30,
-    paddingTop: 15,
-    paddingBottom: 40,
-    minHeight: 150,
+    paddingTop: 12,
+    paddingBottom: 24,
+    minHeight: 170,
+    overflow: 'visible',
   },
   logoImage: {
     width: 50,
     height: 50,
   },
   title: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: 'bold',
     color: '#1F2937',
-    marginBottom: 15,
-    lineHeight: 36,
+    marginBottom: 12,
+    lineHeight: 34,
   },
   description: {
     fontSize: 16,
-    color: '#6B7280',
-    lineHeight: 24,
+    fontWeight: '500',
+    color: '#4B5563',
+    lineHeight: 26,
     marginBottom: 10,
+    includeFontPadding: false,
   },
   descriptionEmoji: {
     fontSize: 16,
@@ -317,7 +320,7 @@ const styles = StyleSheet.create({
   footer: {
     paddingHorizontal: 30,
     paddingBottom: 40,
-    paddingTop: 20,
+    paddingTop: 12,
     backgroundColor: '#FFFFFF',
   },
   pagination: {
