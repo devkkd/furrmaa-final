@@ -102,7 +102,7 @@ export default function HomeTrainingSection({ petType, onOpenTraining }: Props) 
         </View>
 
         <View style={styles.videoBlock}>
-          <Image source={c.videoImg} style={styles.videoImg} resizeMode="cover" />
+          <Image source={c.videoImg} style={styles.videoImg} resizeMode="contain" />
           <View style={styles.videoMeta}>
             <View style={{ flex: 1 }}>
               <Text style={styles.basicsLabel}>{c.basicsLabel}</Text>
@@ -243,14 +243,14 @@ const styles = StyleSheet.create({
   },
   videoImg: {
     width: '100%',
-    height: Math.round(CARD_W * 0.4),
+    height: Math.round(CARD_W * 0.48),
     borderRadius: 14,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: 'transparent',
   },
   videoMeta: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 12,
+    marginTop: 10,
     gap: 10,
   },
   basicsLabel: {

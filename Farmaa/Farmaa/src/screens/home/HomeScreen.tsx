@@ -726,25 +726,17 @@ const HomeScreen = () => {
         </View>
 
         {/* Find a New Friend Banner / We Care Banner */}
-        <View style={styles.careBanner}>
+        <TouchableOpacity
+          style={styles.careBanner}
+          activeOpacity={0.95}
+          onPress={() => navigateTo('Products', { petType: selectedPet })}
+        >
           <Image
             source={selectedPet === 'cat' ? catCareBanner : dogCareBanner}
             style={styles.careBannerImage}
-            resizeMode="cover"
+            resizeMode="contain"
           />
-          <View style={styles.careBannerOverlay}>
-            <Text style={styles.careBannerTitle}>We Care About Your Pet</Text>
-            <Text style={styles.careBannerSub}>
-              Trusted food, health & everyday essentials — curated for happier tails.
-            </Text>
-            <TouchableOpacity
-              style={styles.careBannerCta}
-              onPress={() => navigateTo('Products', { petType: selectedPet })}
-            >
-              <Text style={styles.careBannerCtaText}>Shop Care →</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
+        </TouchableOpacity>
 
         {/* Top Selling Products */}
         <View style={styles.section}>
@@ -831,9 +823,10 @@ const HomeScreen = () => {
         {/* Find Pets for Adoption Banner */}
         <TouchableOpacity
           style={styles.adoptionBanner}
+          activeOpacity={0.95}
           onPress={() => navigateTo('Adoption', {})}
         >
-          <Image source={adoptionBanner} style={styles.trainingBannerImage} resizeMode="cover"/>
+          <Image source={adoptionBanner} style={styles.adoptionBannerImage} resizeMode="contain" />
         </TouchableOpacity>
 
         {/* New Arrivals */}
@@ -933,21 +926,7 @@ const HomeScreen = () => {
           onPress={() => navigateTo('Hope', {})}
           activeOpacity={0.95}
         >
-          <Image source={helpBanner} style={styles.helpBannerImage} resizeMode="cover" />
-          <View style={styles.helpBannerOverlay}>
-            <Text style={styles.helpBannerTitle}>We're here to help you find your pet</Text>
-            <Text style={styles.helpBannerSub}>
-              Lost, found & adoption support from the Furrmaa Hope community.
-            </Text>
-            <View style={styles.helpBannerActions}>
-              <View style={styles.helpBannerBtnPrimary}>
-                <Text style={styles.helpBannerBtnPrimaryText}>I Lost a Pet</Text>
-              </View>
-              <View style={styles.helpBannerBtnSecondary}>
-                <Text style={styles.helpBannerBtnSecondaryText}>I Found a Pet</Text>
-              </View>
-            </View>
-          </View>
+          <Image source={helpBanner} style={styles.helpBannerImage} resizeMode="contain" />
         </TouchableOpacity>
 
         {/* Best Deals */}
@@ -1473,7 +1452,7 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: 20,
-    marginBottom: 28,
+    marginBottom: 18,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -1643,55 +1622,24 @@ const styles = StyleSheet.create({
   },
   careBanner: {
     marginHorizontal: 16,
-    marginBottom: 28,
-    marginTop: 8,
-    borderRadius: 14,
+    marginTop: 0,
+    marginBottom: 10,
+    borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#B8D4F0',
-    minHeight: 148,
-    position: 'relative',
+    backgroundColor: 'transparent',
   },
   careBannerImage: {
-    ...StyleSheet.absoluteFillObject,
     width: '100%',
-    height: '100%',
-    opacity: 0.45,
-  },
-  careBannerOverlay: {
-    paddingVertical: 18,
-    paddingHorizontal: 18,
-    maxWidth: '72%',
-  },
-  careBannerTitle: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#1F2E46',
-    marginBottom: 6,
-  },
-  careBannerSub: {
-    fontSize: 12,
-    lineHeight: 17,
-    color: '#374151',
-    marginBottom: 12,
-  },
-  careBannerCta: {
-    alignSelf: 'flex-start',
-    backgroundColor: '#1F2E46',
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 999,
-  },
-  careBannerCtaText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '700',
+    height: undefined,
+    aspectRatio: 2.35,
   },
   findFriendBanner: {
     marginHorizontal: 16,
-    marginBottom: 28,
-    borderRadius: 14,
+    marginTop: 0,
+    marginBottom: 10,
+    borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: 'transparent',
   },
   productsGrid: {
     flexDirection: 'row',
@@ -1855,74 +1803,29 @@ const styles = StyleSheet.create({
   },
   adoptionBanner: {
     marginHorizontal: 16,
-    marginTop: 8,
-    marginBottom: 28,
+    marginTop: 0,
+    marginBottom: 10,
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: 'transparent',
+  },
+  adoptionBannerImage: {
+    width: '100%',
+    height: undefined,
+    aspectRatio: 2.35,
   },
   helpBanner: {
     marginHorizontal: 16,
-    marginTop: 8,
-    marginBottom: 28,
-    borderRadius: 14,
+    marginTop: 0,
+    marginBottom: 10,
+    borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#E8DFF5',
-    minHeight: 168,
-    position: 'relative',
+    backgroundColor: 'transparent',
   },
   helpBannerImage: {
-    ...StyleSheet.absoluteFillObject,
     width: '100%',
-    height: '100%',
-    opacity: 0.35,
-  },
-  helpBannerOverlay: {
-    paddingVertical: 18,
-    paddingHorizontal: 16,
-    maxWidth: '78%',
-  },
-  helpBannerTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#1F2E46',
-    lineHeight: 22,
-    marginBottom: 6,
-  },
-  helpBannerSub: {
-    fontSize: 12,
-    lineHeight: 17,
-    color: '#4B5563',
-    marginBottom: 12,
-  },
-  helpBannerActions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  helpBannerBtnPrimary: {
-    backgroundColor: '#1F2E46',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 999,
-  },
-  helpBannerBtnPrimaryText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  helpBannerBtnSecondary: {
-    borderWidth: 1,
-    borderColor: '#1F2E46',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.7)',
-  },
-  helpBannerBtnSecondaryText: {
-    color: '#1F2E46',
-    fontSize: 11,
-    fontWeight: '700',
+    height: undefined,
+    aspectRatio: 2.35,
   },
   adoptionBannerText: {
     flex: 1,
