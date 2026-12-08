@@ -394,9 +394,13 @@ const TrainingScreen = () => {
             Made With Gentle Care in Jaipur, India
           </Text>
 
-          <Text style={styles.footerMainText}>
-            Because Your Pet{'\n'}Deserves the Very Best 🐾
-          </Text>
+          <View style={styles.footerSloganPill}>
+            <Text style={styles.footerPaw}>🐾</Text>
+            <Text style={styles.footerMainText}>
+              Because Your Pet Deserves the Very Best
+            </Text>
+            <Text style={styles.footerPaw}>🐾</Text>
+          </View>
         </View>
         )}
       </ScrollView>
@@ -694,27 +698,45 @@ const styles = StyleSheet.create({
   },
 
   footerTextContainer: {
-    marginTop: 24,
-    marginBottom: 40,
+    marginTop: 12,
+    marginBottom: 12,
     alignItems: 'center',
-    paddingHorizontal: 24,
-    paddingBottom: 12,
+    paddingHorizontal: 20,
+    paddingBottom: 4,
   },
 
   footerSmallText: {
     fontSize: 13,
     color: '#9CA3AF',
-    marginBottom: 12,
+    marginBottom: 10,
     textAlign: 'center',
   },
 
+  footerSloganPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    backgroundColor: '#FFFFFF',
+    maxWidth: '100%',
+  },
+
+  footerPaw: {
+    fontSize: 14,
+  },
+
   footerMainText: {
-    fontSize: 24,
+    flexShrink: 1,
+    fontSize: 15,
     fontWeight: '700',
     color: '#6B7280',
     textAlign: 'center',
-    lineHeight: 34,
-    paddingBottom: 8,
+    lineHeight: 20,
   },
   emptyContainer: {
     flex: 1,

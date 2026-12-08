@@ -410,82 +410,89 @@ const VeterinariansScreen = () => {
     (navigation as any).navigate('VetSearch' as never, { searchQuery } as never);
   };
 
+  const canBook = (serviceType?: string) =>
+    /hotel|hostel|boarding/i.test(serviceType || '');
+
   const renderServiceItem = ({ item }: { item: VetServiceItem }) => (
     <View style={styles.serviceCard}>
-      <View style={styles.serviceImage}>
-        {item.image ? (
-          <Image source={{ uri: item.image }} style={styles.serviceImagePhoto} resizeMode="cover" />
-        ) : (
-          <Text style={styles.serviceImageEmoji}>{item.serviceType === 'Pet Cremation' ? '🕯️' : '🏥'}</Text>
-        )}
-      </View>
-      <View style={styles.serviceInfo}>
-        <View style={styles.serviceNameRow}>
-          <Text style={styles.serviceName} numberOfLines={2}>{item.name}</Text>
-          <View style={styles.typeBadge}>
-            <Text style={styles.typeBadgeText} numberOfLines={1}>{item.serviceType}</Text>
-          </View>
-        </View>
-        {item.clinicName && item.clinicName !== item.name && (
-          <Text style={styles.clinicName} numberOfLines={1}>{item.clinicName}</Text>
-        )}
-        <View style={styles.ratingContainer}>
-          <Text style={styles.serviceDistance}>{item.distance}</Text>
-          {item.rating != null && item.rating > 0 && (
-            <View style={styles.ratingBadge}>
-              <Text style={styles.ratingText}>⭐ {item.rating.toFixed(1)}</Text>
-              {item.totalReviews != null && item.totalReviews > 0 && (
-                <Text style={styles.reviewsText}>({item.totalReviews})</Text>
-              )}
-            </View>
+      <View style={styles.serviceMainRow}>
+        <View style={styles.serviceImage}>
+          {item.image ? (
+            <Image source={{ uri: item.image }} style={styles.serviceImagePhoto} resizeMode="cover" />
+          ) : (
+            <Text style={styles.serviceImageEmoji}>{item.serviceType === 'Pet Cremation' ? '🕯️' : '🏥'}</Text>
           )}
         </View>
-        {item.specialization && (
-          <Text style={styles.specialization} numberOfLines={1}>{item.specialization}</Text>
-        )}
-        {item.qualification && (
-          <Text style={styles.qualification} numberOfLines={1}>{item.qualification}</Text>
-        )}
-        {item.experience ? (
-          <Text style={styles.experience}>{item.experience} years experience</Text>
-        ) : null}
-        <Text style={styles.serviceAddress} numberOfLines={3}>{item.address}</Text>
-        <View style={styles.serviceActions}>
-          {item.phone ? (
-            <TouchableOpacity
-              style={styles.actionButton}
-              onPress={() => handleCall(item.phone)}
-            >
-              <Text style={styles.actionButtonIcon}>📞</Text>
-              <Text style={styles.actionButtonText}>Call</Text>
-            </TouchableOpacity>
+        <View style={styles.serviceInfo}>
+          <View style={styles.serviceNameRow}>
+            <Text style={styles.serviceName} numberOfLines={2}>{item.name}</Text>
+            <View style={styles.typeBadge}>
+              <Text style={styles.typeBadgeText} numberOfLines={1}>{item.serviceType}</Text>
+            </View>
+          </View>
+          {item.clinicName && item.clinicName !== item.name && (
+            <Text style={styles.clinicName} numberOfLines={1}>{item.clinicName}</Text>
+          )}
+          <View style={styles.ratingContainer}>
+            <Text style={styles.serviceDistance}>{item.distance}</Text>
+            {item.rating != null && item.rating > 0 && (
+              <View style={styles.ratingBadge}>
+                <Text style={styles.ratingText}>⭐ {item.rating.toFixed(1)}</Text>
+                {item.totalReviews != null && item.totalReviews > 0 && (
+                  <Text style={styles.reviewsText}>({item.totalReviews})</Text>
+                )}
+              </View>
+            )}
+          </View>
+          {item.specialization && (
+            <Text style={styles.specialization} numberOfLines={1}>{item.specialization}</Text>
+          )}
+          {item.qualification && (
+            <Text style={styles.qualification} numberOfLines={1}>{item.qualification}</Text>
+          )}
+          {item.experience ? (
+            <Text style={styles.experience}>{item.experience} years experience</Text>
           ) : null}
-          <TouchableOpacity
-            style={styles.directionsButton}
-            onPress={() => handleDirection(item.address)}
-          >
-            <Image source={directonIcon} style={styles.actionButtonIcon} />
-            <Text style={styles.directionsText}>Direction</Text>
-          </TouchableOpacity>
-          {/hotel|hostel|boarding/i.test(item.serviceType || '') ? (
-            <TouchableOpacity
-              style={[styles.actionButton, { backgroundColor: '#1F2E46' }]}
-              onPress={() =>
-                (navigation as any).navigate('Booking', {
-                  provider: {
-                    _id: item.id,
-                    name: item.name,
-                    rating: item.rating || 0,
-                    price: (item as any).price || 199,
-                  },
-                  serviceType: item.serviceType || 'Pet Hotels / Hostels',
-                })
-              }
-            >
-              <Text style={[styles.actionButtonText, { color: '#fff' }]}>Book/hr</Text>
-            </TouchableOpacity>
-          ) : null}
+          <Text style={styles.serviceAddress} numberOfLines={3}>{item.address}</Text>
         </View>
+      </View>
+
+      {/* Always one horizontal row: Call / Direction / Book */}
+      <View style={styles.serviceActions}>
+        {item.phone ? (
+          <TouchableOpacity
+            style={[styles.actionButton, styles.actionFlex]}
+            onPress={() => handleCall(item.phone)}
+          >
+            <Text style={styles.actionEmoji}>📞</Text>
+            <Text style={styles.actionButtonText}>Call</Text>
+          </TouchableOpacity>
+        ) : null}
+        <TouchableOpacity
+          style={[styles.directionsButton, styles.actionFlex]}
+          onPress={() => handleDirection(item.address)}
+        >
+          <Image source={directonIcon} style={styles.actionButtonIcon} />
+          <Text style={styles.directionsText}>Direction</Text>
+        </TouchableOpacity>
+        {canBook(item.serviceType) ? (
+          <TouchableOpacity
+            style={[styles.actionButton, styles.actionFlex, { backgroundColor: '#1F2E46' }]}
+            onPress={() =>
+              (navigation as any).navigate('Booking', {
+                provider: {
+                  _id: item.id,
+                  name: item.name,
+                  rating: item.rating || 0,
+                  price: (item as any).price || 199,
+                },
+                serviceType: item.serviceType || 'Pet Hotels / Hostels',
+              })
+            }
+          >
+            <Text style={styles.actionButtonText}>Book/hr</Text>
+          </TouchableOpacity>
+        ) : null}
       </View>
     </View>
   );
@@ -853,14 +860,17 @@ const styles = StyleSheet.create({
     paddingBottom: 100,
   },
   serviceCard: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: 'column',
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     marginBottom: 14,
     padding: 12,
     borderWidth: 1,
     borderColor: '#E5E7EB',
+  },
+  serviceMainRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
   },
   serviceImage: {
     width: 96,
@@ -970,46 +980,52 @@ const styles = StyleSheet.create({
   },
   serviceActions: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexWrap: 'nowrap',
     alignItems: 'center',
     gap: 8,
-    marginTop: 2,
+    marginTop: 12,
+    width: '100%',
+  },
+  actionFlex: {
+    flex: 1,
+    minWidth: 0,
   },
   actionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#1E3A8A',
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
     borderRadius: 30,
-    gap: 6,
-    minWidth: 84,
+    gap: 4,
   },
   directionsButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
     borderRadius: 30,
-    gap: 6,
+    gap: 4,
     borderWidth: 1,
     borderColor: '#D1D5DB',
     backgroundColor: '#FFFFFF',
   },
   directionsText: {
     color: '#111827',
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '600',
   },
-
+  actionEmoji: {
+    fontSize: 12,
+  },
   actionButtonIcon: {
-    width: 16,
-    height: 16,
+    width: 14,
+    height: 14,
   },
   actionButtonText: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '600',
     color: '#FFFFFF',
   },

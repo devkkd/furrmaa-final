@@ -24,6 +24,7 @@ import catTrainer from '../assets/images/training/petcard-cat-trainer.png';
 const { width } = Dimensions.get('window');
 const PAD = 16;
 const CARD_W = width - PAD * 2;
+const VIDEO_H = Math.round(CARD_W * 0.42);
 
 type Props = {
   petType: 'dog' | 'cat';
@@ -74,35 +75,42 @@ export default function HomeTrainingSection({ petType, onOpenTraining }: Props) 
       <Text style={styles.sectionTitle}>{c.sectionTitle}</Text>
       <Text style={styles.sectionSub}>{c.sectionSub}</Text>
 
-      {/* Basic Training card */}
+      {/* Basic Training card — original structure, head crop fixed */}
       <TouchableOpacity
         activeOpacity={0.92}
         onPress={onOpenTraining}
         style={styles.basicCard}
       >
-        <View style={styles.freeBadge}>
-          <Text style={styles.freeBadgeText}>Free</Text>
-        </View>
-
-        <View style={styles.basicHeader}>
-          <Text style={styles.basicTitle}>{c.basicTitle}</Text>
-          <Text style={styles.basicDesc}>{c.basicDesc}</Text>
-          <View style={styles.tagsRow}>
-            {c.tags.map((tag) => (
-              <View key={tag} style={styles.tag}>
-                <Text style={styles.tagText}>{tag}</Text>
+        <View style={styles.basicTop}>
+          <View style={styles.basicLeft}>
+            <View style={styles.titleRow}>
+              <Text style={styles.basicTitle}>{c.basicTitle}</Text>
+              <View style={styles.freeBadge}>
+                <Text style={styles.freeBadgeText}>Free</Text>
               </View>
-            ))}
+            </View>
+            <Text style={styles.basicDesc}>{c.basicDesc}</Text>
+            <View style={styles.tagsRow}>
+              {c.tags.map((tag) => (
+                <View key={tag} style={styles.tag}>
+                  <Text style={styles.tagText}>{tag}</Text>
+                </View>
+              ))}
+            </View>
+            <Text style={styles.cta}>{c.cta}</Text>
           </View>
-        </View>
-
-        <View style={styles.ctaRow}>
-          <Text style={styles.cta}>{c.cta}</Text>
           <Image source={c.heroImg} style={styles.heroImg} resizeMode="contain" />
         </View>
 
         <View style={styles.videoBlock}>
-          <Image source={c.videoImg} style={styles.videoImg} resizeMode="contain" />
+          {/* Top-aligned cover so pet head is not cropped */}
+          <View style={styles.videoImgFrame}>
+            <Image
+              source={c.videoImg}
+              style={styles.videoImg}
+              resizeMode="cover"
+            />
+          </View>
           <View style={styles.videoMeta}>
             <View style={{ flex: 1 }}>
               <Text style={styles.basicsLabel}>{c.basicsLabel}</Text>
@@ -158,42 +166,41 @@ const styles = StyleSheet.create({
     width: CARD_W,
     borderRadius: 22,
     backgroundColor: '#FFE5B4',
-    paddingTop: 16,
-    paddingHorizontal: 14,
-    paddingBottom: 14,
+    padding: 14,
     marginBottom: 12,
     overflow: 'hidden',
-    position: 'relative',
+  },
+  basicTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+  },
+  basicLeft: {
+    flex: 1,
+    paddingRight: 8,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginBottom: 8,
+  },
+  basicTitle: {
+    flex: 1,
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#111827',
   },
   freeBadge: {
-    position: 'absolute',
-    top: 14,
-    right: 14,
-    zIndex: 3,
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 12,
-    paddingVertical: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     borderRadius: 999,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 2,
-    elevation: 2,
   },
   freeBadgeText: {
     fontSize: 11,
     fontWeight: '700',
     color: '#111827',
-  },
-  basicHeader: {
-    paddingRight: 56,
-    marginBottom: 8,
-  },
-  basicTitle: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#111827',
-    marginBottom: 8,
   },
   basicDesc: {
     fontSize: 13,
@@ -205,7 +212,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
-    marginBottom: 4,
+    marginBottom: 12,
   },
   tag: {
     borderWidth: 1,
@@ -219,33 +226,35 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#111827',
   },
-  ctaRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    marginBottom: 12,
-    minHeight: 88,
-  },
   cta: {
-    flex: 1,
     fontSize: 16,
     fontWeight: '800',
     color: '#111827',
-    paddingBottom: 10,
-    paddingRight: 8,
+    marginBottom: 8,
   },
   heroImg: {
-    width: 96,
-    height: 108,
+    width: 88,
+    height: 100,
   },
   videoBlock: {
-    marginTop: 2,
+    marginTop: 4,
+  },
+  videoImgFrame: {
+    width: '100%',
+    height: VIDEO_H,
+    borderRadius: 14,
+    overflow: 'hidden',
+    backgroundColor: '#F3F4F6',
+    position: 'relative',
   },
   videoImg: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
     width: '100%',
-    height: Math.round(CARD_W * 0.48),
-    borderRadius: 14,
-    backgroundColor: 'transparent',
+    // Taller + top-anchored so pet head isn't cropped by cover
+    height: Math.round(VIDEO_H * 1.32),
   },
   videoMeta: {
     flexDirection: 'row',

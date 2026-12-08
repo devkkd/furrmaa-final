@@ -567,12 +567,12 @@ const ProfileScreen = () => {
         </TouchableOpacity>
       </View>
 
-      {/* App Information Footer */}
+      {/* App Information Footer — AI reference layout */}
       <View style={styles.footer}>
         <View style={styles.footerTopRow}>
           <View style={styles.footerBrand}>
             <View style={styles.appLogo}>
-              <Image source={logo} style={styles.logoEmoji} />
+              <Image source={logo} style={styles.logoEmoji} resizeMode="contain" />
             </View>
 
             <View style={styles.footerBrandText}>
@@ -586,15 +586,41 @@ const ProfileScreen = () => {
           <Text style={styles.appVersion}>App Version 1.0.0</Text>
         </View>
 
-        <View style={styles.footerCenterBlock}>
-          <Text style={styles.footerText}>
-            Made With Gentle Care in Jaipur, India
-          </Text>
-          <Text style={styles.footerContact}>{COMPANY_PHONE_DISPLAY}</Text>
-          <Text style={styles.footerContact}>{COMPANY_ADDRESS}</Text>
-          <Text style={styles.footerSlogan}>
-            Because Your Pet{'\n'}Deserves the Very Best 🐾
-          </Text>
+        <View style={styles.footerInfoCards}>
+          <View style={styles.footerInfoCard}>
+            <Image source={heartIcon} style={[styles.footerInfoIcon, { tintColor: '#EF4444' }]} />
+            <Text style={styles.footerInfoText}>Made With Gentle Care in Jaipur, India</Text>
+          </View>
+
+          <TouchableOpacity
+            style={styles.footerInfoCard}
+            activeOpacity={0.85}
+            onPress={() => {
+              const digits = String(COMPANY_PHONE_DISPLAY || '').replace(/\D/g, '');
+              if (digits) Linking.openURL(`tel:${digits}`);
+            }}
+          >
+            <Text style={styles.footerInfoEmoji}>📞</Text>
+            <Text style={styles.footerInfoText}>{COMPANY_PHONE_DISPLAY}</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.footerInfoCard}
+            activeOpacity={0.85}
+            onPress={() => {
+              const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY_ADDRESS || '')}`;
+              Linking.openURL(url);
+            }}
+          >
+            <Image source={addressIcon} style={[styles.footerInfoIcon, { tintColor: '#1E3A8A' }]} />
+            <Text style={styles.footerInfoText}>{COMPANY_ADDRESS}</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.footerSloganPill}>
+          <Text style={styles.footerPaw}>🐾</Text>
+          <Text style={styles.footerSlogan}>Because Your Pet Deserves the Very Best</Text>
+          <Text style={styles.footerPaw}>🐾</Text>
         </View>
 
         <View style={styles.footerBottomRow}>
@@ -875,9 +901,9 @@ accountItemCard: {
     flex: 1,
   },
   footer: {
-    paddingTop: 20,
-    paddingHorizontal: 18,
-    paddingBottom: 36,
+    paddingTop: 18,
+    paddingHorizontal: 16,
+    paddingBottom: 20,
     backgroundColor: '#F9FAFB',
   },
 
@@ -885,13 +911,13 @@ accountItemCard: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 20,
+    marginBottom: 14,
   },
 
   footerBrand: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
     flex: 1,
     paddingRight: 8,
   },
@@ -901,16 +927,17 @@ accountItemCard: {
   },
 
   appLogo: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: 'transparent',
   },
 
   logoEmoji: {
-    width: '100%',
-    height: '100%',
+    width: 46,
+    height: 46,
   },
 
   appName: {
@@ -933,45 +960,74 @@ accountItemCard: {
     lineHeight: 16,
   },
 
-  footerCenterBlock: {
+  footerInfoCards: {
+    gap: 8,
+    marginBottom: 12,
+  },
+
+  footerInfoCard: {
+    flexDirection: 'row',
     alignItems: 'center',
-    width: '100%',
-    paddingHorizontal: 8,
-    marginBottom: 20,
+    gap: 10,
+    backgroundColor: '#E8F1FF',
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
   },
 
-  footerText: {
-    fontSize: 12,
-    color: '#9CA3AF',
-    marginBottom: 8,
+  footerInfoIcon: {
+    width: 18,
+    height: 18,
+  },
+
+  footerInfoEmoji: {
+    fontSize: 16,
+    width: 18,
     textAlign: 'center',
   },
 
-  footerContact: {
-    fontSize: 12,
-    color: '#9CA3AF',
-    textAlign: 'center',
+  footerInfoText: {
+    flex: 1,
+    fontSize: 13,
+    color: '#4B5563',
     lineHeight: 18,
-    marginBottom: 4,
-    paddingHorizontal: 8,
+  },
+
+  footerSloganPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    alignSelf: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    backgroundColor: '#FFFFFF',
+    marginBottom: 12,
+    maxWidth: '100%',
+  },
+
+  footerPaw: {
+    fontSize: 14,
   },
 
   footerSlogan: {
-    fontSize: 24,
-    fontWeight: '600',
-    color: '#9CA3AF',
-    lineHeight: 32,
+    flexShrink: 1,
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#6B7280',
+    lineHeight: 20,
     textAlign: 'center',
-    marginTop: 16,
-    paddingBottom: 4,
   },
 
   footerBottomRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 8,
-    paddingBottom: 8,
+    marginTop: 2,
+    paddingBottom: 4,
   },
 
   craftedRow: {
