@@ -82,7 +82,7 @@ const PetEvents = () => {
         name="description"
         content="Discover pet events near you, from meets and shows to adoption camps. Find upcoming events on Furrmaa."
       />
-      <link rel="canonical" href="https://www.furrmaa.com//events" />
+      <link rel="canonical" href="https://www.furrmaa.com/events" />
             <Container>
                 <div className="px-5">
                     {/* Header Section */}

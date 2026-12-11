@@ -166,7 +166,7 @@ function StorePageContent() {
         name="description"
         content="Browse pet food, treats, medicine, toys, accessories, grooming and supplements for dogs and cats. Order online at Furrmaa."
       />
-      <link rel="canonical" href="https://www.furrmaa.com//shop" />
+      <link rel="canonical" href="https://www.furrmaa.com/shop" />
       <div className="max-w-7xl mx-auto px-4 py-8 font-sans">
         <div className="flex justify-between items-center mb-8 flex-wrap gap-2">
           <h2 className="text-4xl font-bold text-gray-900">{categoryTitle}</h2>

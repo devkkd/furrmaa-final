@@ -136,7 +136,7 @@ const Vet = () => {
         name="description"
         content="Find veterinarians, hospitals, pet shops, pet hotels, NGOs, shelters and rescue centers near you. Explore verified listings on Furrmaa."
       />
-      <link rel="canonical" href="https://www.furrmaa.com//vet" />
+      <link rel="canonical" href="https://www.furrmaa.com/vet" />
             <Container>
                 <div className="px-6">
                     <div className="flex flex-col xl:flex-row gap-4 items-start xl:items-center justify-between mb-6 md:mb-8">

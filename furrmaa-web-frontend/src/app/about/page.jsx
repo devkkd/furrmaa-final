@@ -11,7 +11,7 @@ const AboutUs = () => {
         name="description"
         content="Furrmaa connects pet parents with verified vets, products and local services in one place. Learn our mission and vision."
       />
-      <link rel="canonical" href="https://www.furrmaa.com//about" />
+      <link rel="canonical" href="https://www.furrmaa.com/about" />
             <Container>
                 <div className="max-w-7xl pl-9 pr-8 md:pl-9 md:pr-9 ">
                     {/* --- EXISTING TOP SECTION --- */}

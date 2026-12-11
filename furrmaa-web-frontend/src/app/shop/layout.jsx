@@ -3,7 +3,7 @@ export const metadata = {
   description:
     "Browse pet food, treats, medicine, toys, accessories, grooming and supplements for dogs and cats. Order online at Furrmaa.",
   alternates: {
-    canonical: "https://www.furrmaa.com//shop",
+    canonical: "https://www.furrmaa.com/shop",
   },
 };
 

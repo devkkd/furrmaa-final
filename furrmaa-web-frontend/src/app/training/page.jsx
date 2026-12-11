@@ -74,7 +74,7 @@ const PetTrainingPage = () => {
         name="description"
         content="Start with free basic dog training lessons or hire a personal trainer for one-on-one sessions at home. Positive methods, real results."
       />
-      <link rel="canonical" href="https://www.furrmaa.com//training" />
+      <link rel="canonical" href="https://www.furrmaa.com/training" />
       <Container>
         {/* Header */}
         <header className="mb-6 sm:mb-8 md:mb-12">

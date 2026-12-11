@@ -2,7 +2,7 @@ const DEFAULT_API_BASE_URL = 'http://localhost:5000/api';
 
 /**
  * Production API base.
- * IMPORTANT (Hostinger): live site `https://www.furrmaa.com/api` currently returns 502
+ * IMPORTANT (Hostinger): live site `https://www.furrmaa.comapi` currently returns 502
  * unless nginx proxies to Node. Until that is fixed, point NEXT_PUBLIC_API_URL at a
  * working always-on API (VPS IP/domain), NOT a sleeping Render free instance.
  */

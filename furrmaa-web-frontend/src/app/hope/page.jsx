@@ -153,7 +153,7 @@ function HopePageContent() {
         name="description"
         content="Adopt a pet or help reunite lost pets with their families. Browse adoption and lost and found posts from your community on Furrmaa."
       />
-      <link rel="canonical" href="https://www.furrmaa.com//hope" />
+      <link rel="canonical" href="https://www.furrmaa.com/hope" />
       {/* ================= HEADER BANNER WITH DYNAMIC TOGGLE ================= */}
       <section className="border-t border-gray-200 bg-[#FAFAFA]">
         <Container>
