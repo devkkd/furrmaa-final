@@ -11,11 +11,11 @@ const monaSans = Mona_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://furrmaa.com"),
+  metadataBase: new URL("https://www.furrmaa.com/"),
   title: "Furrmaa.com | Online Pet Store, Vets & Training India",
   description: "Furrmaa is a complete pet-care platform from Jaipur. Shop pet food, toys and grooming, find vets and shelters, and learn dog training.",
   alternates: {
-    canonical: "https://furrmaa.com/",
+    canonical: "https://www.furrmaa.com//",
   },
 
   verification: {

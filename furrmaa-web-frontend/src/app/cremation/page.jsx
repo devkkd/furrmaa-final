@@ -91,7 +91,7 @@ const CremationServices = () => {
         name="description"
         content="Find pet cremation and last-rites services near you. View contact details and locations on Furrmaa."
       />
-      <link rel="canonical" href="https://furrmaa.com/cremation" />
+      <link rel="canonical" href="https://www.furrmaa.com//cremation" />
       <Container>
         {/* ================= HEADER ================= */}
         <div className="flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between mb-6 md:mb-8">

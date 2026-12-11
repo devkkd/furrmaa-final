@@ -63,4 +63,4 @@ Disallow: /checkout
 Disallow: /my-orders
 Disallow: /track-orders
 
-Sitemap: https://furrmaa.com/sitemap.xml
+Sitemap: https://www.furrmaa.com//sitemap.xml

@@ -76,7 +76,7 @@ const ContactUs = () => {
         name="description"
         content="Contact Furrmaa for app support, orders or partnerships. Call +91-8829026003 or email support@furrmaa.com. Based in Jaipur."
       />
-      <link rel="canonical" href="https://furrmaa.com/contactus" />
+      <link rel="canonical" href="https://www.furrmaa.com//contactus" />
             <Container>
                 {/* Header Section */}
                 <div className="mb-16 md:px-9">

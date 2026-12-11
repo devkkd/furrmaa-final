@@ -1,7 +1,7 @@
 // Nominatim requires a valid User-Agent; otherwise requests can be blocked (403)
 const NOMINATIM_HEADERS = {
   'Accept-Language': 'en',
-  'User-Agent': 'FurrmaaWeb/1.0 (https://furrmaa.com)',
+  'User-Agent': 'FurrmaaWeb/1.0 (https://www.furrmaa.com/)',
 };
 
 /**

@@ -26,7 +26,7 @@ const FaqPage = () => {
         name="description"
         content="Answers to common questions about orders, refunds, bookings and the Furrmaa app."
       />
-      <link rel="canonical" href="https://furrmaa.com/faqs" />
+      <link rel="canonical" href="https://www.furrmaa.com//faqs" />
       <Container>
         <div className="max-w-7xl mx-auto px-6 md:px-9">
           

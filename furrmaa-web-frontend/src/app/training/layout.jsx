@@ -3,7 +3,7 @@ export const metadata = {
   description:
     "Start with free basic dog training lessons or hire a personal trainer for one-on-one sessions at home. Positive methods, real results.",
   alternates: {
-    canonical: "https://furrmaa.com/training",
+    canonical: "https://www.furrmaa.com//training",
   },
 };
 
